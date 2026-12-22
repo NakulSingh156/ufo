@@ -16,7 +16,9 @@ describe("parseQuery", () => {
   });
 
   test("ignores repeated constructor keys among other parameters", () => {
-    const parsed = parseQuery("foo=bar&constructor=one&baz=qux&constructor=two");
+    const parsed = parseQuery(
+      "foo=bar&constructor=one&baz=qux&constructor=two",
+    );
     expect(Object.keys(parsed).sort()).toEqual(["baz", "foo"]);
     expect(parsed).toEqual({ foo: "bar", baz: "qux" });
   });
